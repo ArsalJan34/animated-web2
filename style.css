@@ -1,0 +1,134 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  background: url(./images/Untitled\ design.png);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  height: 100vh;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+}
+
+.logo {
+  color: white;
+  text-decoration: none;
+  font-size: 30px;
+  font-weight: 1000;
+  text-shadow: 0 0 10px rgb(0, 255, 204),
+               0 0 15px blue,
+               0 0 20px green;
+}
+
+.navbar a {
+  color: white;
+  display: inline-block;
+  font-size: 15px;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 8px;
+  transition: .5s ease;
+  padding: 2px;
+}
+
+.navbar a:hover {
+  transform: scale(1.1);
+  border-radius: 5px;
+  border: 2px solid cyan;
+  box-shadow: 0 0 10px red,
+              0 0 15px blue,
+              0 0 20px green;
+}
+
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.box {
+  height: 200px;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  background: transparent; /* center is transparent */
+  z-index: 1;
+}
+
+@property --deg {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from var(--deg) at center,
+    cyan,
+    blue,
+    purple,
+    cyan
+  );
+  border-radius: inherit;
+  z-index: -2;
+  animation: autoRotate 2s linear infinite;
+
+  /* Show only the border */
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 6px),
+    #000 calc(100% - 6px)
+  );
+  -webkit-mask-composite: destination-in;
+          mask-composite: intersect;
+}
+
+.box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from var(--deg) at center,
+    cyan,
+    blue,
+    purple,
+    cyan
+  );
+  border-radius: inherit;
+  z-index: -3;
+  animation: autoRotate 2s linear infinite;
+  filter: blur(20px); /* glowing aura */
+}
+
+@keyframes autoRotate {
+  to {
+    --deg: 360deg;
+  }
+}
